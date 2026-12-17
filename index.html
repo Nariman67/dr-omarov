@@ -6,7 +6,7 @@
 <title>Dental Clinic Dr. Omarov · стоматология в Каспийске</title>
 <meta name="description" content="Стоматология на Ленина, 80 в Каспийске. Лечение без боли, имплантация, виниры, детский приём. Консультация бесплатно. Каждый день 10:00–19:00.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F3F5F8">
+<meta name="theme-color" content="#071226">
 <meta property="og:title" content="Dental Clinic Dr. Omarov · Каспийск">
 <meta property="og:description" content="Лечим зубы без боли. Консультация бесплатно.">
 <meta property="og:image" content="https://nariman67.github.io/dr-omarov/img/share.jpg">
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/tooth.webp">
+<link rel="preload" as="image" href="img/fir.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -32,6 +33,9 @@
 <canvas class="bg-gl" id="bgGl" aria-hidden="true"></canvas>
 <canvas class="tooth-gl" id="toothGl" aria-hidden="true"></canvas>
 <img class="tooth-img" id="toothImg" src="img/tooth.webp" alt="" aria-hidden="true" hidden>
+<!-- нитка и золотой колпачок: зуб висит как ёлочная игрушка -->
+<div class="orn" id="orn" aria-hidden="true"><i></i><b><svg viewBox="0 0 40 34"><defs><linearGradient id="capG" x1="0" x2="1"><stop offset="0" stop-color="#7A5520"/><stop offset=".32" stop-color="#F6DDA2"/><stop offset=".58" stop-color="#E2B865"/><stop offset="1" stop-color="#6E4B1C"/></linearGradient></defs><circle cx="20" cy="6.5" r="4.6" fill="none" stroke="url(#capG)" stroke-width="2.2"/><path d="M7 12.5h26l1.6 14.5H5.4z" fill="url(#capG)"/><path d="M5.4 27c3 4 6 4 7.4 0 1.6 4 5.4 4 7.2 0 1.8 4 5.6 4 7.2 0 1.4 4 4.4 4 7.4 0z" fill="url(#capG)"/><path d="M11 14v12M15.5 14v13M20 14v13M24.5 14v13M29 14v12" stroke="rgba(80,52,16,.4)" stroke-width="1"/></svg></b></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <header class="top" id="top">
   <div class="top-in">
@@ -43,7 +47,7 @@
       <a href="#works">Работы</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
     </nav>
     <div class="top-r">
-      <a class="btn btn-dark btn-sm mag" href="#booking"><span>Записаться</span></a>
+      <a class="btn btn-white btn-sm mag" href="#booking"><span>Записаться</span></a>
       <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
@@ -52,15 +56,9 @@
 <main>
 <!-- 1. Первый экран -->
 <section class="hero" id="hero">
-  <div class="hero-head">
-    <p class="chip hero-chip" id="status"><i></i><span>Открыто до 19:00</span><em>·</em><span data-c="cityline">Каспийск, Ленина 80</span></p>
-    <h1 class="h1"><span class="ln"><span><span class="nw">Лечим зубы</span> <span class="nw">без боли</span></span></span></h1>
-    <p class="lead hero-lead">Осмотр и план лечения бесплатно. Сумму скажем до того, как начнём.</p>
-    <div class="hero-cta">
-      <a class="btn btn-dark btn-arrow mag" href="#booking"><span>Записаться на осмотр</span><i><svg><use href="#arr"/></svg></i></a>
-      <a class="btn btn-light mag" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
-    </div>
-  </div>
+  <svg class="garland" id="garland" aria-hidden="true"></svg>
+  <div class="fir fir-l fir-in" aria-hidden="true"><img src="img/fir.webp" alt="" width="760" height="692" fetchpriority="high"></div>
+  <div class="fir fir-r fir-in" aria-hidden="true"><img src="img/fir.webp" alt="" width="760" height="692"></div>
 
   <div class="stage">
     <div class="side side-l">
@@ -86,6 +84,16 @@
         <strong data-c="hoursShort">10–19</strong>
         <span><b>Каждый день</b><small>без выходных</small></span>
       </div>
+    </div>
+  </div>
+
+  <div class="hero-head">
+    <p class="chip hero-chip" id="status"><i></i><span>Открыто до 19:00</span><em>·</em><span data-c="cityline">Каспийск, Ленина 80</span></p>
+    <h1 class="h1"><span class="ln"><span><span class="nw">Лечим зубы</span> <span class="nw">без боли</span></span></span></h1>
+    <p class="lead hero-lead">Осмотр и план лечения бесплатно. Сумму скажем до того, как начнём.</p>
+    <div class="hero-cta">
+      <a class="btn btn-white btn-arrow mag" href="#booking"><span>Записаться на осмотр</span><i><svg><use href="#arr"/></svg></i></a>
+      <a class="btn btn-ghost mag" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
     </div>
   </div>
   <p class="demo-note" data-demo>Демо-сайт: предложение клинике, не официальный сайт</p>
@@ -180,7 +188,29 @@
   </div>
 </section>
 
-<!-- 6. Цены -->
+<!-- 6. Новогодний подарок -->
+<section class="sec gift" id="gift">
+  <header class="sec-head">
+    <p class="chip rv">Новый год</p>
+    <h2 class="h2 split">Подарок к празднику</h2>
+    <p class="lead rv">Запишитесь до 31 декабря, и подарок будет ждать вас на первом визите</p>
+  </header>
+  <div class="gift-row">
+    <article class="card gift-card snowy rv"><p class="card-k">Всегда</p><p class="gift-big">0 ₽</p><p class="gift-t">осмотр и план лечения</p></article>
+    <div class="gift-pic rv"><img src="img/gift.webp" alt="" width="640" height="653" loading="lazy"></div>
+    <article class="card gift-card snowy rv" style="--d:.1s"><p class="card-k">До 31 декабря</p><p class="gift-big">−10%</p><p class="gift-t">на лечение при записи с сайта</p></article>
+  </div>
+  <div class="countdown rv" id="cd">
+    <p class="cd-k" id="cdK">До Нового года</p>
+    <div class="cd-row" id="cdRow"><span><b id="cdD">00</b><small>дней</small></span><span><b id="cdH">00</b><small>часов</small></span><span><b id="cdM">00</b><small>минут</small></span><span><b id="cdS">00</b><small>секунд</small></span></div>
+  </div>
+  <div class="center-btns rv">
+    <a class="btn btn-white btn-arrow mag" href="#booking"><span>Забрать подарок</span><i><svg><use href="#arr"/></svg></i></a>
+  </div>
+  <p class="fine rv" data-demo>Пример новогодней акции. Скидку и условия клиника выберет сама.</p>
+</section>
+
+<!-- 7. Цены -->
 <section class="sec prices" id="prices">
   <header class="sec-head">
     <p class="chip rv">Цены</p>
@@ -190,7 +220,7 @@
   <div class="seg-wrap rv">
     <div class="seg" id="cats" role="tablist" aria-label="Разделы цен"><span class="seg-ind" aria-hidden="true"></span></div>
   </div>
-  <div class="card price-card rv">
+  <div class="card price-card snowy rv">
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="priceQ" type="search" placeholder="Найти услугу, например «имплант»" aria-label="Найти услугу"></label>
     <ul class="plist" id="plist"></ul>
     <div class="pmore-wrap"><button class="btn btn-light btn-sm" type="button" id="pMore" hidden><span>Показать все</span></button></div>
@@ -207,7 +237,7 @@
   </header>
   <div class="story-row rv">
     <button class="round mag" type="button" id="sPrev" aria-label="Предыдущий отзыв"><svg><use href="#arr"/></svg></button>
-    <div class="card story" id="story" tabindex="0" aria-roledescription="карусель" aria-label="Отзывы">
+    <div class="card story snowy" id="story" tabindex="0" aria-roledescription="карусель" aria-label="Отзывы">
       <div class="story-bars" id="storyBars"></div>
       <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 1.5 19 0l2 5.5C14 7.5 10.5 11.5 10 18h9v18zm27 0V22C27 9 34 1.5 46 0l2 5.5C41 7.5 37.5 11.5 37 18h9v18z"/></svg>
       <blockquote class="story-q" id="storyQ" aria-live="polite"></blockquote>
@@ -222,11 +252,11 @@
 <section class="sec booking" id="booking">
   <div class="anchor a-book" aria-hidden="true"></div>
   <header class="sec-head">
-    <p class="chip chip-dark rv">Запись</p>
+    <p class="chip rv">Запись</p>
     <h2 class="h2 split">Меньше минуты</h2>
     <p class="lead rv">Три шага. Администратор перезвонит и подтвердит время</p>
   </header>
-  <form class="book-card rv" id="bookForm" novalidate>
+  <form class="book-card snowy rv" id="bookForm" novalidate>
     <ol class="steps" id="steps"><li class="on"><i>1</i>Услуга</li><li><i>2</i>Время</li><li><i>3</i>Контакты</li></ol>
     <div class="step on" data-step="1">
       <h3>Что беспокоит?</h3>
@@ -254,7 +284,7 @@
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="book-nav" id="bookNav">
-      <button class="btn btn-ghost-d" type="button" id="bBack"><span>Назад</span></button>
+      <button class="btn btn-ghost" type="button" id="bBack"><span>Назад</span></button>
       <button class="btn btn-white btn-arrow" type="submit" id="bNext"><span>Дальше</span><i><svg><use href="#arr"/></svg></i></button>
     </div>
   </form>
@@ -279,8 +309,8 @@
     <li><small>Оплата</small><b data-c="pay">Наличные и перевод с карты</b></li>
   </ul>
   <div class="center-btns rv">
-    <a class="btn btn-dark btn-arrow mag" data-link="route" href="#" target="_blank" rel="noopener"><span>Построить маршрут</span><i><svg><use href="#arr"/></svg></i></a>
-    <a class="btn btn-light mag" data-link="gis" href="#" target="_blank" rel="noopener"><span>Открыть в 2ГИС</span></a>
+    <a class="btn btn-white btn-arrow mag" data-link="route" href="#" target="_blank" rel="noopener"><span>Построить маршрут</span><i><svg><use href="#arr"/></svg></i></a>
+    <a class="btn btn-ghost mag" data-link="gis" href="#" target="_blank" rel="noopener"><span>Открыть в 2ГИС</span></a>
   </div>
 </section>
 </main>
@@ -294,20 +324,20 @@
     </a>
     <nav class="foot-nav" aria-label="Разделы"><a href="#works">Работы</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a></nav>
     <p>Есть противопоказания, проконсультируйтесь с врачом.</p>
-    <p data-demo>Демо-сайт. Подготовлен как предложение клинике, не официальный сайт. Фото, работы и отзывы с карточек клиники в 2ГИС и Яндексе. Фарфоровый зуб нарисован для оформления.</p>
+    <p data-demo>Демо-сайт. Подготовлен как предложение клинике, не официальный сайт. Фото, работы и отзывы с карточек клиники в 2ГИС и Яндексе. Зуб, ёлочные ветки и подарок нарисованы для оформления.</p>
   </div>
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn-light" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
-  <a class="btn btn-dark" href="#booking"><span>Записаться</span></a>
+  <a class="btn btn-ghost" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
+  <a class="btn btn-white" href="#booking"><span>Записаться</span></a>
 </div>
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Меню">
     <a href="#works">Работы</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
   </nav>
-  <a class="btn btn-dark" href="#booking"><span>Записаться</span></a>
+  <a class="btn btn-white" href="#booking"><span>Записаться</span></a>
   <a class="menu-tel" data-tel href="tel:+79896547787">+7 989 654-77-87</a>
 </div>
 
