@@ -6,207 +6,228 @@
 <title>Dental Clinic Dr. Omarov · стоматология в Каспийске</title>
 <meta name="description" content="Стоматология на Ленина, 80 в Каспийске. Лечение без боли, имплантация, виниры, детский приём. Консультация бесплатно. Каждый день 10:00–19:00.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#E4EEEB">
+<meta name="theme-color" content="#F3F5F8">
 <meta property="og:title" content="Dental Clinic Dr. Omarov · Каспийск">
-<meta property="og:description" content="Лечим зубы без боли и без лишнего. Консультация бесплатно.">
+<meta property="og:description" content="Лечим зубы без боли. Консультация бесплатно.">
 <meta property="og:image" content="https://nariman67.github.io/dr-omarov/img/share.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/doctor.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/tooth.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <path id="tooth" d="M22 6C9 6 2 18 4 33c2 15 10 23 14 37 3 12 4 31 12 33 9 2 9-17 13-27 2-6 4-8 7-8s5 2 7 8c4 10 4 29 13 27 8-2 9-21 12-33 4-14 12-22 14-37 2-15-5-27-18-27-11 0-17 6-28 6S33 6 22 6Z"/>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z"/></symbol>
   </defs>
 </svg>
 
-<!-- живой фон: свет сквозь воду на фарфоре + фарфоровый зуб -->
+<!-- живой фон и фарфоровый зуб -->
 <canvas class="bg-gl" id="bgGl" aria-hidden="true"></canvas>
 <canvas class="tooth-gl" id="toothGl" aria-hidden="true"></canvas>
 <img class="tooth-img" id="toothImg" src="img/tooth.webp" alt="" aria-hidden="true" hidden>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
 <header class="top" id="top">
   <div class="top-in">
     <a class="logo" href="#hero" aria-label="Dental Clinic Dr. Omarov, наверх">
-      <svg viewBox="0 0 100 106" aria-hidden="true"><use href="#tooth" fill="currentColor"/><circle cx="50" cy="36" r="6" class="logo-hole"/></svg>
+      <svg viewBox="0 0 100 106" aria-hidden="true"><use href="#tooth" fill="currentColor"/></svg>
       <span><b data-c="brand">Dental Clinic</b><i data-c="mark">DR.OMAROV</i></span>
     </a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#works">До и после</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+      <a href="#works">Работы</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
     </nav>
-    <span class="status" id="status"><i></i><span>Открыто до 19:00</span></span>
-    <a class="btn btn-ink btn-sm mag" href="#booking"><span>Записаться</span></a>
-    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    <div class="top-r">
+      <a class="btn btn-dark btn-sm mag" href="#booking"><span>Записаться</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </div>
-  <span class="progress" id="progress"></span>
 </header>
 
 <main>
 <!-- 1. Первый экран -->
-<section class="hero" id="hero" data-tone="0">
-  <div class="hero-doc" id="heroDoc">
-    <img src="img/doctor.webp" alt="Муса Ахмедович Омаров, основатель клиники" width="900" height="1300" fetchpriority="high">
-    <p class="tag tag-doc"><i></i><span><b>Муса Ахмедович</b>основатель клиники</span></p>
+<section class="hero" id="hero">
+  <div class="hero-head">
+    <p class="chip hero-chip" id="status"><i></i><span>Открыто до 19:00</span><em>·</em><span data-c="cityline">Каспийск, Ленина 80</span></p>
+    <h1 class="h1"><span class="ln"><span><span class="nw">Лечим зубы</span> <span class="nw">без боли</span></span></span></h1>
+    <p class="lead hero-lead">Осмотр и план лечения бесплатно. Сумму скажем до того, как начнём.</p>
+    <div class="hero-cta">
+      <a class="btn btn-dark btn-arrow mag" href="#booking"><span>Записаться на осмотр</span><i><svg><use href="#arr"/></svg></i></a>
+      <a class="btn btn-light mag" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
+    </div>
   </div>
-  <div class="anchor a-hero" data-tooth="hero" aria-hidden="true"></div>
 
-  <div class="hero-copy">
-    <p class="kicker"><span data-c="cityline">Стоматология · Каспийск, Ленина 80</span></p>
-    <h1 class="h1" aria-label="Лечим зубы без боли и без лишнего">
-      <span class="ln l1"><span>Лечим зубы</span></span>
-      <span class="ln l2"><span><em>без боли</em></span></span>
-      <span class="ln l3"><span>и без лишнего</span></span>
-    </h1>
-    <div class="hero-row">
-      <p class="lead">Осмотр и план лечения бесплатно. Сумму скажем до того, как начнём.</p>
-      <div class="hero-cta">
-        <a class="btn btn-ink mag" href="#booking"><span>Записаться</span></a>
-        <a class="btn btn-ghost mag" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
+  <div class="stage">
+    <div class="side side-l">
+      <div class="hc" data-depth="1">
+        <img src="img/doc-ava.webp" alt="" width="160" height="160">
+        <span><b>Муса Ахмедович</b><small>основатель клиники</small></span>
+      </div>
+      <div class="hc" data-depth="-1">
+        <strong>0 ₽</strong>
+        <span><b>Осмотр</b><small>и план лечения</small></span>
       </div>
     </div>
-    <ul class="facts">
-      <li><b class="count" data-to="5" data-dec="1">5,0</b><span><span data-c="ratingCount">88 оценок</span> в 2ГИС</span></li>
-      <li><b>0 ₽</b><span>осмотр</span></li>
-      <li><b data-c="hoursShort">10–19</b><span>без выходных</span></li>
-    </ul>
+    <div class="core">
+      <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="anchor a-hero" aria-hidden="true"></div>
+    </div>
+    <div class="side side-r">
+      <div class="hc" data-depth="1">
+        <strong class="count" data-to="5" data-dec="1">5,0</strong>
+        <span><b class="stars5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></b><small><span data-c="ratingCount">88 оценок</span> в 2ГИС</small></span>
+      </div>
+      <div class="hc" data-depth="-1">
+        <strong data-c="hoursShort">10–19</strong>
+        <span><b>Каждый день</b><small>без выходных</small></span>
+      </div>
+    </div>
   </div>
   <p class="demo-note" data-demo>Демо-сайт: предложение клинике, не официальный сайт</p>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
-
-<!-- 2. Услуги + до/после -->
-<section class="works" id="works" data-tone="1">
-  <div class="works-head">
-    <p class="eyebrow rv">Наши работы</p>
-    <h2 class="h2 split">Было <em>и стало</em></h2>
-    <p class="sub rv">Выберите, что беспокоит. Потяните шторку, чтобы сравнить.</p>
+<!-- 2. Было и стало -->
+<section class="sec works" id="works">
+  <header class="sec-head">
+    <p class="chip rv">Наши работы</p>
+    <h2 class="h2 split">Было и стало</h2>
+    <p class="lead rv">Выберите услугу и потяните шторку</p>
+  </header>
+  <div class="seg-wrap rv">
+    <div class="seg" id="svcList" role="tablist" aria-label="Услуги"><span class="seg-ind" aria-hidden="true"></span></div>
   </div>
-  <div class="works-grid">
-    <ol class="svc" id="svcList" role="tablist" aria-label="Услуги"></ol>
-    <div class="ba-wrap rv">
-      <div class="ba" id="ba" tabindex="0" role="slider" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-        <img class="ba-a" id="baA" alt="После" draggable="false">
-        <div class="ba-b" id="baBWrap"><img id="baB" alt="До" draggable="false"></div>
-        <span class="ba-lbl ba-lb">до</span><span class="ba-lbl ba-la">после</span>
-        <div class="ba-line" id="baLine"><span class="ba-knob"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></div>
-        <div class="ba-slot" id="baSlot" hidden>
-          <img id="slotImg" alt="" loading="lazy">
-          <div class="ba-slot-in">
-            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="8" width="34" height="24" rx="4"/><path d="M20 8v24"/></svg>
-            <b>Здесь будут ваши фото до и после</b>
-            <span>Пришлите 2 снимка, и они встанут сюда</span>
-          </div>
+  <div class="ba-wrap rv">
+    <div class="ba" id="ba" tabindex="0" role="slider" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img class="ba-a" id="baA" alt="После" draggable="false">
+      <div class="ba-b" id="baBWrap"><img id="baB" alt="До" draggable="false"></div>
+      <span class="ba-lbl ba-lb">До</span><span class="ba-lbl ba-la">После</span>
+      <div class="ba-line" id="baLine"><span class="ba-knob"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></div>
+      <div class="ba-slot" id="baSlot" hidden>
+        <img id="slotImg" alt="" loading="lazy">
+        <div class="ba-slot-in">
+          <span class="slot-ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="22" rx="5"/><path d="M20 9v22"/></svg></span>
+          <b>Здесь будут ваши фото до и после</b>
+          <small>Пришлите 2 снимка, и они встанут сюда</small>
         </div>
       </div>
-      <div class="ba-meta">
-        <p class="ba-cap" id="baCap"></p>
-        <div class="ba-cases" id="baCases"></div>
-        <p class="ba-src" id="baSrc">Работа клиники · фото из карточки в Яндекс Картах</p>
-      </div>
-      <div class="svc-info" id="svcInfo">
-        <p id="svcText"></p>
-        <ul id="svcPrices"></ul>
-        <a class="btn btn-ink mag" href="#booking" id="svcBook"><span>Записаться на это</span></a>
-      </div>
     </div>
+    <div class="ba-meta">
+      <p class="ba-cap" id="baCap"></p>
+      <div class="ba-cases" id="baCases"></div>
+      <p class="ba-src" id="baSrc">Работа клиники, фото из карточки в Яндекс Картах</p>
+    </div>
+  </div>
+  <div class="pair" id="svcInfo">
+    <article class="card info-card rv">
+      <p class="card-k">Что делаем</p>
+      <p class="info-text" id="svcText"></p>
+      <a class="btn btn-dark btn-arrow mag" href="#booking" id="svcBook"><span>Записаться на это</span><i><svg><use href="#arr"/></svg></i></a>
+    </article>
+    <article class="card info-card rv">
+      <p class="card-k">Цены</p>
+      <ul class="mini-prices" id="svcPrices"></ul>
+      <a class="link" href="#prices">Все цены<svg><use href="#arr"/></svg></a>
+    </article>
   </div>
 </section>
 
 <!-- 3. Почему возвращаются -->
-<section class="why" id="why" data-tone="2">
-  <div class="why-score">
-    <p class="eyebrow rv">Почему возвращаются</p>
-    <p class="score rv"><b class="count" data-to="5" data-dec="1">5,0</b></p>
-    <p class="stars rv" aria-label="5 из 5"><span></span><span></span><span></span><span></span><span></span></p>
-    <p class="score-sub rv"><span data-c="ratingCount">88 оценок</span> в 2ГИС.<br>Это не мы так говорим.</p>
+<section class="sec why" id="why">
+  <header class="sec-head">
+    <p class="chip rv">Отзывы в 2ГИС</p>
+    <h2 class="h2 split">Почему возвращаются</h2>
+  </header>
+  <div class="bento">
+    <div class="bento-col" id="whyL"></div>
+    <article class="card score-card rv">
+      <p class="card-k">Рейтинг клиники</p>
+      <p class="score"><b class="count" data-to="5" data-dec="1">5,0</b></p>
+      <p class="stars5 big" aria-label="5 из 5"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></p>
+      <p class="score-sub"><span data-c="ratingCount">88 оценок</span> в 2ГИС.<br>Это не мы так говорим.</p>
+    </article>
+    <div class="bento-col" id="whyR"></div>
   </div>
-  <ul class="quotes" id="quotes"></ul>
 </section>
 
 <!-- 4. Врачи -->
-<section class="docs" id="doctors" data-tone="1">
-  <div class="docs-lead">
-    <figure class="doc-big rv-img">
-      <img src="img/doc-musa.webp" alt="Муса Ахмедович за работой" loading="lazy" width="900" height="1125">
-    </figure>
-    <div class="doc-text">
-      <p class="eyebrow rv">Врачи</p>
-      <h2 class="h2 split">Муса <em>Ахмедович</em></h2>
-      <p class="doc-role rv">Стоматолог, основатель клиники. Лечит, ставит коронки, находит подход к детям.</p>
-      <blockquote class="doc-q rv">«Не просто врач, а психолог, друг и почти гипнотизёр»<cite>Лаура, 2ГИС</cite></blockquote>
-      <a class="btn btn-ink mag rv" href="#booking"><span>Записаться к врачу</span></a>
-    </div>
-  </div>
-  <div class="docs-rest" id="docRest"></div>
+<section class="sec docs" id="doctors">
+  <header class="sec-head">
+    <p class="chip rv">Врачи</p>
+    <h2 class="h2 split">Кто будет лечить</h2>
+    <p class="lead rv">Не торопят, всё объясняют и показывают на снимке</p>
+  </header>
+  <div class="trio" id="docs"></div>
   <p class="fine rv" data-demo>Фото и должности врачей уточним вместе с клиникой.</p>
 </section>
 
-<!-- 5. Клиника изнутри: горизонтальная лента -->
-<section class="clinic" id="clinic" data-tone="2">
-  <div class="pin" id="pin">
-    <div class="pin-in">
-      <div class="clinic-head">
-        <p class="eyebrow">Клиника изнутри</p>
-        <h2 class="h2">Без <em>постановки</em></h2>
-        <p class="sub">Настоящие фото. Листайте.</p>
-      </div>
-      <div class="track" id="track"></div>
-    </div>
+<!-- 5. Клиника изнутри -->
+<section class="sec clinic" id="clinic">
+  <header class="sec-head">
+    <p class="chip rv">Клиника изнутри</p>
+    <h2 class="h2 split">Без постановки</h2>
+    <p class="lead rv">Настоящие фото клиники. Листайте</p>
+  </header>
+  <div class="cf rv" id="cf" tabindex="0" aria-roledescription="карусель" aria-label="Фото клиники"></div>
+  <div class="cf-nav">
+    <button class="round mag" type="button" id="cfPrev" aria-label="Предыдущее фото"><svg><use href="#arr"/></svg></button>
+    <p class="cf-cap" id="cfCap" aria-live="polite"></p>
+    <button class="round mag" type="button" id="cfNext" aria-label="Следующее фото"><svg><use href="#arr"/></svg></button>
   </div>
 </section>
 
 <!-- 6. Цены -->
-<section class="prices" id="prices" data-tone="1">
-  <div class="prices-side">
-    <p class="eyebrow rv">Цены</p>
-    <h2 class="h2 split">Честно <em>и заранее</em></h2>
-    <p class="sub rv">Осмотр бесплатно. Точную сумму скажем после снимка, до начала лечения.</p>
-    <div class="cats rv" id="cats" role="tablist" aria-label="Разделы цен"></div>
+<section class="sec prices" id="prices">
+  <header class="sec-head">
+    <p class="chip rv">Цены</p>
+    <h2 class="h2 split">Честно и заранее</h2>
+    <p class="lead rv">Осмотр бесплатно. Точную сумму скажем после снимка, до начала лечения</p>
+  </header>
+  <div class="seg-wrap rv">
+    <div class="seg" id="cats" role="tablist" aria-label="Разделы цен"><span class="seg-ind" aria-hidden="true"></span></div>
   </div>
-  <div class="prices-main">
-    <label class="search rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="priceQ" type="search" placeholder="Найти услугу, например «имплант»" aria-label="Найти услугу"></label>
+  <div class="card price-card rv">
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="priceQ" type="search" placeholder="Найти услугу, например «имплант»" aria-label="Найти услугу"></label>
     <ul class="plist" id="plist"></ul>
-    <p class="fine">Цены с карточки клиники в Яндекс Картах. Есть противопоказания, нужна консультация врача.</p>
+    <div class="pmore-wrap"><button class="btn btn-light btn-sm" type="button" id="pMore" hidden><span>Показать все</span></button></div>
   </div>
+  <p class="fine rv">Цены с карточки клиники в Яндекс Картах. Есть противопоказания, нужна консультация врача.</p>
 </section>
 
-<!-- 7. Отзывы как истории -->
-<section class="reviews" id="reviews" data-tone="2">
-  <div class="rev-side">
-    <p class="eyebrow rv">Отзывы</p>
-    <p class="rev-count rv"><b data-c="rating">5,0</b><span>в 2ГИС, слово в слово</span></p>
-    <div class="rev-links rv"><a data-link="gisReviews" href="#" target="_blank" rel="noopener">Все отзывы в 2ГИС</a><a data-link="yandex" href="#" target="_blank" rel="noopener">в Яндексе</a></div>
+<!-- 7. Отзывы -->
+<section class="sec reviews" id="reviews">
+  <header class="sec-head">
+    <p class="chip rv">Отзывы</p>
+    <h2 class="h2 split">Слово в слово</h2>
+    <p class="lead rv"><span data-c="rating">5,0</span> в 2ГИС, <span data-c="ratingCount">88 оценок</span></p>
+  </header>
+  <div class="story-row rv">
+    <button class="round mag" type="button" id="sPrev" aria-label="Предыдущий отзыв"><svg><use href="#arr"/></svg></button>
+    <div class="card story" id="story" tabindex="0" aria-roledescription="карусель" aria-label="Отзывы">
+      <div class="story-bars" id="storyBars"></div>
+      <svg class="qmark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 1.5 19 0l2 5.5C14 7.5 10.5 11.5 10 18h9v18zm27 0V22C27 9 34 1.5 46 0l2 5.5C41 7.5 37.5 11.5 37 18h9v18z"/></svg>
+      <blockquote class="story-q" id="storyQ" aria-live="polite"></blockquote>
+      <p class="story-who" id="storyWho"></p>
+    </div>
+    <button class="round mag" type="button" id="sNext" aria-label="Следующий отзыв"><svg><use href="#arr"/></svg></button>
   </div>
-  <div class="story" id="story" tabindex="0" aria-roledescription="карусель" aria-label="Отзывы">
-    <div class="story-bars" id="storyBars"></div>
-    <blockquote class="story-q" id="storyQ" aria-live="polite"></blockquote>
-    <p class="story-who" id="storyWho"></p>
-    <button class="story-hit prev" type="button" aria-label="Предыдущий отзыв"></button>
-    <button class="story-hit next" type="button" aria-label="Следующий отзыв"></button>
-  </div>
+  <div class="links rv"><a class="link" data-link="gisReviews" href="#" target="_blank" rel="noopener">Все отзывы в 2ГИС<svg><use href="#arr"/></svg></a><a class="link" data-link="yandex" href="#" target="_blank" rel="noopener">в Яндексе<svg><use href="#arr"/></svg></a></div>
 </section>
 
 <!-- 8. Запись -->
-<section class="booking" id="booking" data-tone="3">
-  <div class="book-side">
-    <p class="eyebrow rv">Запись</p>
-    <h2 class="h2 split">Меньше <em>минуты</em></h2>
-    <p class="sub rv">Три шага. Администратор перезвонит и подтвердит время.</p>
-    <div class="anchor a-book" data-tooth="book" aria-hidden="true"></div>
-    <p class="book-call rv">Удобнее голосом? <a data-tel href="tel:+79896547787">+7 989 654-77-87</a></p>
-  </div>
+<section class="sec booking" id="booking">
+  <div class="anchor a-book" aria-hidden="true"></div>
+  <header class="sec-head">
+    <p class="chip chip-dark rv">Запись</p>
+    <h2 class="h2 split">Меньше минуты</h2>
+    <p class="lead rv">Три шага. Администратор перезвонит и подтвердит время</p>
+  </header>
   <form class="book-card rv" id="bookForm" novalidate>
-    <div class="steps-bar"><span id="stepBar"></span></div>
-    <p class="step-no" id="stepNo">Шаг 1 из 3</p>
+    <ol class="steps" id="steps"><li class="on"><i>1</i>Услуга</li><li><i>2</i>Время</li><li><i>3</i>Контакты</li></ol>
     <div class="step on" data-step="1">
       <h3>Что беспокоит?</h3>
       <div class="opts" id="optSvc"></div>
@@ -218,45 +239,48 @@
     </div>
     <div class="step" data-step="3">
       <h3>Как с вами связаться?</h3>
-      <label class="fld"><span>Имя</span><input id="fName" name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-      <label class="fld"><span>Телефон</span><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+      <div class="flds">
+        <label class="fld"><span>Имя</span><input id="fName" name="name" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+        <label class="fld"><span>Телефон</span><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+      </div>
       <label class="agree"><input id="fAgree" type="checkbox"><span>Согласен на обработку персональных данных для записи</span></label>
     </div>
     <div class="step done" data-step="4">
       <svg class="ok" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62l15 15 30-32"/></svg>
       <h3>Заявка принята</h3>
       <p id="doneText">Администратор перезвонит и подтвердит время.</p>
-      <a class="btn btn-light" data-tel href="tel:+79896547787"><span>Позвонить сейчас</span></a>
+      <a class="btn btn-white" data-tel href="tel:+79896547787"><span>Позвонить сейчас</span></a>
       <p class="fine" data-demo>Это демо: заявка никуда не ушла. На рабочем сайте она сразу придёт клинике в Telegram.</p>
     </div>
     <p class="err" id="err" role="alert"></p>
     <div class="book-nav" id="bookNav">
-      <button class="btn btn-line-l" type="button" id="bBack"><span>Назад</span></button>
-      <button class="btn btn-light" type="submit" id="bNext"><span>Дальше</span></button>
+      <button class="btn btn-ghost-d" type="button" id="bBack"><span>Назад</span></button>
+      <button class="btn btn-white btn-arrow" type="submit" id="bNext"><span>Дальше</span><i><svg><use href="#arr"/></svg></i></button>
     </div>
   </form>
+  <p class="book-call rv">Удобнее голосом? <a data-tel href="tel:+79896547787">+7 989 654-77-87</a></p>
 </section>
 
 <!-- 9. Контакты -->
-<section class="contacts" id="contacts" data-tone="1">
-  <div class="con-info">
-    <p class="eyebrow rv">Контакты</p>
-    <h2 class="h2 split">Ленина, <em>80</em></h2>
-    <dl class="rv">
-      <div><dt>Город</dt><dd><span data-c="city">Каспийск</span><small data-c="addressNote">1 этаж, вход с улицы</small></dd></div>
-      <div><dt>Время</dt><dd data-c="hoursText">Каждый день 10:00–19:00</dd></div>
-      <div><dt>Телефон</dt><dd><a data-tel href="tel:+79896547787">+7 989 654-77-87</a></dd></div>
-      <div><dt>Рядом</dt><dd data-c="stop">Остановка «Кольцевая», 3 минуты пешком</dd></div>
-      <div><dt>Оплата</dt><dd data-c="pay">Наличные и перевод с карты</dd></div>
-    </dl>
-    <div class="con-btns rv">
-      <a class="btn btn-ink mag" data-link="route" href="#" target="_blank" rel="noopener"><span>Маршрут</span></a>
-      <a class="btn btn-ghost mag" data-link="gis" href="#" target="_blank" rel="noopener"><span>Открыть в 2ГИС</span></a>
-    </div>
+<section class="sec contacts" id="contacts">
+  <header class="sec-head">
+    <p class="chip rv">Контакты</p>
+    <h2 class="h2 split">Ленина, 80</h2>
+    <p class="lead rv"><span data-c="city">Каспийск</span>, <span data-c="addressNote">1 этаж, вход с улицы</span></p>
+  </header>
+  <div class="pair pair-img">
+    <div class="card img-card map-card rv" id="mapBox"><span class="ph">Карта загружается</span></div>
+    <figure class="card img-card rv"><img src="img/entrance.webp" alt="Вход в клинику с улицы Ленина" loading="lazy" width="1050" height="1400"><figcaption>Вход с улицы</figcaption></figure>
   </div>
-  <div class="con-map rv-img" id="mapBox">
-    <img class="map-ph" src="img/entrance.webp" alt="" loading="lazy" width="1050" height="1400">
-    <figure class="door"><img src="img/entrance.webp" alt="Вход в клинику с улицы Ленина" loading="lazy" width="1050" height="1400"><figcaption>Вход с улицы</figcaption></figure>
+  <ul class="facts4 rv">
+    <li><small>Время</small><b data-c="hoursText">Каждый день 10:00–19:00</b></li>
+    <li><small>Телефон</small><b><a data-tel href="tel:+79896547787">+7 989 654-77-87</a></b></li>
+    <li><small>Рядом</small><b data-c="stop">Остановка «Кольцевая», 3 минуты пешком</b></li>
+    <li><small>Оплата</small><b data-c="pay">Наличные и перевод с карты</b></li>
+  </ul>
+  <div class="center-btns rv">
+    <a class="btn btn-dark btn-arrow mag" data-link="route" href="#" target="_blank" rel="noopener"><span>Построить маршрут</span><i><svg><use href="#arr"/></svg></i></a>
+    <a class="btn btn-light mag" data-link="gis" href="#" target="_blank" rel="noopener"><span>Открыть в 2ГИС</span></a>
   </div>
 </section>
 </main>
@@ -265,24 +289,25 @@
   <p class="foot-word" aria-hidden="true">DR.OMAROV</p>
   <div class="foot-in">
     <a class="logo" href="#hero" aria-label="Наверх">
-      <svg viewBox="0 0 100 106" aria-hidden="true"><use href="#tooth" fill="currentColor"/><circle cx="50" cy="36" r="6" class="logo-hole"/></svg>
+      <svg viewBox="0 0 100 106" aria-hidden="true"><use href="#tooth" fill="currentColor"/></svg>
       <span><b data-c="brand">Dental Clinic</b><i data-c="mark">DR.OMAROV</i></span>
     </a>
+    <nav class="foot-nav" aria-label="Разделы"><a href="#works">Работы</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#booking">Запись</a></nav>
     <p>Есть противопоказания, проконсультируйтесь с врачом.</p>
-    <p data-demo>Демо-сайт. Подготовлен как предложение клинике, не официальный сайт. Фото, работы и отзывы с карточек клиники в 2ГИС и Яндексе. Фарфоровый зуб на фоне нарисован для оформления.</p>
+    <p data-demo>Демо-сайт. Подготовлен как предложение клинике, не официальный сайт. Фото, работы и отзывы с карточек клиники в 2ГИС и Яндексе. Фарфоровый зуб нарисован для оформления.</p>
   </div>
 </footer>
 
 <div class="mbar" id="mbar">
-  <a class="btn btn-ghost" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
-  <a class="btn btn-ink" href="#booking"><span>Записаться</span></a>
+  <a class="btn btn-light" data-tel href="tel:+79896547787"><span>Позвонить</span></a>
+  <a class="btn btn-dark" href="#booking"><span>Записаться</span></a>
 </div>
 
 <div class="menu" id="menu" hidden>
   <nav aria-label="Меню">
-    <a href="#works">До и после</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    <a href="#works">Работы</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
   </nav>
-  <a class="btn btn-ink" href="#booking"><span>Записаться</span></a>
+  <a class="btn btn-dark" href="#booking"><span>Записаться</span></a>
   <a class="menu-tel" data-tel href="tel:+79896547787">+7 989 654-77-87</a>
 </div>
 
