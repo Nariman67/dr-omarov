@@ -1,56 +1,49 @@
 // Живой фон и фарфоровый зуб. Чистый WebGL2, без библиотек.
-// Фон: свет, прошедший сквозь воду, лежит бликами на фарфоре. Считается в половинном разрешении.
+// Фон: фарфоровый шёлк, мягкие складки света зеркально от центра. Считается в половинном разрешении.
 // Зуб: настоящее фото + карта глубины, сетка выдавлена по глубине, блик эмали идёт за светом.
 
 const FULL_V = `#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`;
 
-const WATER_F = `#version 300 es
+const BG_F = `#version 300 es
 precision highp float;
 out vec4 o;
-uniform vec2 uR;uniform float uT,uS,uK;
+uniform vec2 uR;uniform float uT,uS;
 uniform vec3 uA,uB;
 uniform vec4 uD1,uD2,uP,uTo;
 uniform float uTd;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-// световая сетка от ряби на поверхности воды
-float caus(vec2 p,float t){
-  p=p*6.2831853-250.;
-  vec2 i=p;float c=1.;
-  for(int n=0;n<4;n++){
-    float k=t*(1.-3.5/float(n+1));
-    i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));
-    c+=1./length(vec2(p.x/(sin(i.x+k)*200.),p.y/(cos(i.y+k)*200.)));
-  }
-  c/=4.;c=1.17-pow(c,1.4);
-  return clamp(pow(abs(c),8.),0.,1.);
-}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+vec2(3.1,1.7);a*=.5;}return s;}
 float zone(vec4 z,float y){return smoothstep(z.x-z.z,z.x+z.z,y)*(1.-smoothstep(z.y-z.z,z.y+z.z,y));}
 void main(){
-  vec2 f=gl_FragCoord.xy;float y=f.y/uR.y;vec2 uv=f/uR.y;
-  vec3 col=mix(uB,uA,smoothstep(0.,1.,y));
-  vec2 w=(f/uR-vec2(.12,1.08))*vec2(uR.x/uR.y,1.);
-  col+=vec3(.030,.034,.033)*smoothstep(1.25,0.,length(w));
-  vec2 q=uv*.75+vec2(0.,uS*.00016);
-  float t=uT*.16;
-  float c=caus(q,t)*.65+caus(q*.62+vec2(.31,.73),t*.8+11.)*.5;
-  vec2 pd=(f-uP.xy)/uR.y;float pl=exp(-dot(pd,pd)*5.)*uP.z;
-  float fall=.45+.55*y;
-  // лучи света сверху слева, как сквозь толщу воды
-  vec2 rd=uv-vec2(-.25*uR.x/uR.y,1.3);float an=atan(rd.y,rd.x);
-  float ray=(.5+.5*sin(an*34.+uT*.13))*(.5+.5*sin(an*57.-uT*.09+1.3));
-  ray=pow(ray,2.5)*smoothstep(2.3,.25,length(rd));
-  vec3 lite=col+vec3(.96,1.,.99)*(c*(.15+.22*pl)*fall+ray*.07)+vec3(.02,.03,.028)*pl;
-  // тень и собранный в пятно свет под зубом
+  vec2 f=gl_FragCoord.xy;vec2 uv=f/uR;float asp=uR.x/uR.y;
+  vec2 p=vec2((uv.x-.5)*asp,uv.y);
+  vec3 col=mix(uB,uA,smoothstep(0.,1.,uv.y));
+  // шёлк: большие мягкие складки света, зеркально от центра экрана
+  float t=uT*.04;
+  vec2 q=vec2(sqrt(p.x*p.x+.015),p.y-uS*.16)*1.15;
+  vec2 w=vec2(fbm(q+vec2(t,-.6*t)),fbm(q+vec2(-.7*t,t)+4.7));
+  vec2 b=q*.85+w*1.3+vec2(0.,.35*t);
+  float e=.012,s0=fbm(b),sx=fbm(b+vec2(e,0.)),sy=fbm(b+vec2(0.,e));
+  vec3 n=normalize(vec3((s0-sx)/e*.32,(s0-sy)/e*.32,1.));
+  vec3 L=normalize(vec3(0.,.55,1.)),H=normalize(L+vec3(0.,0.,1.));
+  float dif=dot(n,L),spec=pow(max(dot(n,H),0.),46.),sheen=smoothstep(.42,.78,s0);
+  vec2 pd=(f-uP.xy)/uR.y;float pl=exp(-dot(pd,pd)*6.)*uP.z;
+  vec3 lite=col*(.976+.03*dif)+vec3(1.)*(spec*(.07+.06*pl)+sheen*.018);
+  vec2 g=p-vec2(0.,1.1);lite+=vec3(1.)*.05*exp(-dot(g,g)*2.4);
+  lite*=1.-.022*smoothstep(.4,1.,abs(p.x)/asp*2.);
+  lite+=vec3(.02,.028,.045)*pl;
+  // мягкая тень и светлое пятно под зубом
   vec2 td=(f-uTo.xy)/max(uTo.z,1.);
-  float sh=exp(-(td.x*td.x*2.6+(td.y+.92)*(td.y+.92)*26.))*uTo.w;
-  lite*=1.-sh*.10;
-  lite+=vec3(.9,1.,.97)*exp(-(td.x*td.x*14.+(td.y+.9)*(td.y+.9)*110.))*.07*uTo.w*(.6+.4*sin(uT*.9));
+  float sh=exp(-(td.x*td.x*2.4+(td.y+.95)*(td.y+.95)*24.))*uTo.w;
+  lite*=1.-sh*.09*(1.-uTd);
   // тёмная глубина: запись и подвал
   float dk=max(zone(uD1,f.y),zone(uD2,f.y));
-  vec3 night=mix(vec3(.031,.090,.086),vec3(.058,.145,.137),y);
-  vec3 deep=night+vec3(.22,.58,.52)*(c*(.13+.26*pl)*(.45+.55*y)+ray*.05);
-  deep+=vec3(.16,.42,.38)*exp(-dot(td,td)*1.3)*.42*uTo.w*uTd;
+  vec3 night=mix(vec3(.035,.047,.066),vec3(.072,.092,.128),uv.y);
+  vec3 deep=night*(.965+.05*dif)+vec3(.36,.5,.95)*(spec*(.06+.08*pl)+sheen*.02);
+  deep+=vec3(.3,.45,1.)*exp(-dot(td,td)*1.2)*.2*uTo.w*uTd;
   col=mix(lite,deep,dk);
   col+=(h(f+fract(uT))-.5)/255.;
   o=vec4(col,1.);
@@ -79,7 +72,7 @@ void main(){
   a+=(pow(nh,80.)*.6+pow(nh,16.)*.06)*vec3(1.,.99,.97);
   float fr=pow(1.-nv,2.6);
   a=mix(a,uRim,fr*.5);
-  a+=uGlow*vec3(.5,.92,.85)*.10*(1.-fr*.5);
+  a+=uGlow*vec3(.55,.68,1.)*.10*(1.-fr*.5);
   a=min(a,1.);
   float al=c.a*uFade;
   o=vec4(a*al,al);
@@ -100,11 +93,11 @@ function program(gl, v, f) {
   return { p, u };
 }
 
-export class Water {
+export class Bg {
   constructor(canvas, scale) {
     const gl = this.gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
     if (!gl) throw new Error('нет WebGL2');
-    this.c = canvas; this.scale = scale; this.pr = program(gl, FULL_V, WATER_F); this.vao = gl.createVertexArray();
+    this.c = canvas; this.scale = scale; this.pr = program(gl, FULL_V, BG_F); this.vao = gl.createVertexArray();
     this.lost = false; canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; });
   }
   resize(w, h) {
@@ -117,7 +110,7 @@ export class Water {
     if (this.lost) return;
     const gl = this.gl, { p, u } = this.pr, k = this.k, H = this.h, fy = y => (H - y) * k;
     gl.viewport(0, 0, this.c.width, this.c.height); gl.useProgram(p); gl.bindVertexArray(this.vao);
-    gl.uniform2f(u.uR, this.c.width, this.c.height); gl.uniform1f(u.uT, s.t); gl.uniform1f(u.uS, s.scroll); gl.uniform1f(u.uK, k);
+    gl.uniform2f(u.uR, this.c.width, this.c.height); gl.uniform1f(u.uT, s.t); gl.uniform1f(u.uS, s.scroll / Math.max(1, H));
     gl.uniform3fv(u.uA, s.a); gl.uniform3fv(u.uB, s.b);
     const z = (r, e) => r ? [fy(r.bottom), fy(r.top), e * k, 0] : [-1e5, -1e5, 1, 0];
     gl.uniform4fv(u.uD1, z(s.dark1, 90)); gl.uniform4fv(u.uD2, z(s.dark2, 90));
@@ -187,7 +180,7 @@ export class Tooth {
     gl.uniformMatrix4fv(u.uM, false, M); gl.uniformMatrix4fv(u.uVP, false, VP);
     gl.uniform3f(u.uS, 1.62, 1.62, .62);
     gl.uniform3f(u.uL, s.lx * 1.6, .9 + s.ly * .9, 2.4); gl.uniform3f(u.uCam, 0, 0, D);
-    const dk = s.dark; gl.uniform3f(u.uRim, .80 - .42 * dk, .90 - .15 * dk, .88 - .2 * dk);
+    const dk = s.dark; gl.uniform3f(u.uRim, .86 - .36 * dk, .9 - .26 * dk, 1);
     gl.uniform1f(u.uGlow, dk); gl.uniform1f(u.uFade, s.fade);
     gl.drawElements(gl.TRIANGLES, this.ni, gl.UNSIGNED_INT, 0);
     gl.bindVertexArray(null);
