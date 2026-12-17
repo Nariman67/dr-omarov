@@ -1,5 +1,5 @@
 // Живой фон и фарфоровый зуб. Чистый WebGL2, без библиотек.
-// Фон: фарфоровый шёлк, мягкие складки света зеркально от центра. Считается в половинном разрешении.
+// Фон: зимняя ночь, северное сияние зеркально от центра, мерцающие звёзды, тёплый свет гирлянды. Считается в половинном разрешении.
 // Зуб: настоящее фото + карта глубины, сетка выдавлена по глубине, блик эмали идёт за светом.
 
 const FULL_V = `#version 300 es
@@ -10,41 +10,48 @@ precision highp float;
 out vec4 o;
 uniform vec2 uR;uniform float uT,uS;
 uniform vec3 uA,uB;
-uniform vec4 uD1,uD2,uP,uTo;
-uniform float uTd;
+uniform vec4 uP,uTo;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n2(p);p=mat2(1.6,1.2,-1.2,1.6)*p+vec2(3.1,1.7);a*=.5;}return s;}
-float zone(vec4 z,float y){return smoothstep(z.x-z.z,z.x+z.z,y)*(1.-smoothstep(z.y-z.z,z.y+z.z,y));}
+// звёзды в сетке: в каждой клетке не больше одной, мерцают каждая в своём ритме
+float stars(vec2 f,float cell,float th,float rad){
+  vec2 sp=f/cell,id=floor(sp),fr=fract(sp)-.5;
+  float r=h(id);
+  if(r<th)return 0.;
+  vec2 off=(vec2(h(id+7.1),h(id+3.3))-.5)*.62;
+  float d=length(fr-off);
+  float tw=.5+.5*sin(uT*(.7+2.2*h(id+1.3))+r*60.);
+  return smoothstep(rad,0.,d)*(.35+.65*tw)*(.45+.55*h(id+9.7));
+}
 void main(){
   vec2 f=gl_FragCoord.xy;vec2 uv=f/uR;float asp=uR.x/uR.y;
   vec2 p=vec2((uv.x-.5)*asp,uv.y);
   vec3 col=mix(uB,uA,smoothstep(0.,1.,uv.y));
-  // шёлк: большие мягкие складки света, зеркально от центра экрана
-  float t=uT*.04;
-  vec2 q=vec2(sqrt(p.x*p.x+.015),p.y-uS*.16)*1.15;
-  vec2 w=vec2(fbm(q+vec2(t,-.6*t)),fbm(q+vec2(-.7*t,t)+4.7));
-  vec2 b=q*.85+w*1.3+vec2(0.,.35*t);
-  float e=.012,s0=fbm(b),sx=fbm(b+vec2(e,0.)),sy=fbm(b+vec2(0.,e));
-  vec3 n=normalize(vec3((s0-sx)/e*.32,(s0-sy)/e*.32,1.));
-  vec3 L=normalize(vec3(0.,.55,1.)),H=normalize(L+vec3(0.,0.,1.));
-  float dif=dot(n,L),spec=pow(max(dot(n,H),0.),46.),sheen=smoothstep(.42,.78,s0);
-  vec2 pd=(f-uP.xy)/uR.y;float pl=exp(-dot(pd,pd)*6.)*uP.z;
-  vec3 lite=col*(.976+.03*dif)+vec3(1.)*(spec*(.07+.06*pl)+sheen*.018);
-  vec2 g=p-vec2(0.,1.1);lite+=vec3(1.)*.05*exp(-dot(g,g)*2.4);
-  lite*=1.-.022*smoothstep(.4,1.,abs(p.x)/asp*2.);
-  lite+=vec3(.02,.028,.045)*pl;
-  // мягкая тень и светлое пятно под зубом
+  // северное сияние: мягкие ленты, зеркально от центра экрана
+  float t=uT*.03;
+  vec2 q=vec2(sqrt(p.x*p.x+.02),p.y+uS*.14)*1.2;
+  vec2 w=vec2(fbm(q+vec2(t,-.5*t)),fbm(q+vec2(-.6*t,t)+4.7));
+  float s0=fbm(q*.9+w*1.5+vec2(0.,.4*t));
+  float band=smoothstep(.5,.64,s0)*(1.-smoothstep(.64,.84,s0));
+  vec3 aur=mix(vec3(.10,.36,.72),vec3(.34,.27,.74),smoothstep(.3,.7,fbm(q*1.4-t*2.)));
+  col+=aur*band*(.07+.11*uv.y);
+  col+=vec3(.05,.09,.2)*smoothstep(.35,.8,s0)*.4;
+  // звёзды: мелкие и редкие крупные, плывут медленнее страницы
+  vec2 fs=f/uR.y*900.;
+  float st=stars(fs-vec2(0.,uS*120.),26.,.9,.1)*.7+stars(fs-vec2(0.,uS*70.)+vec2(13.,7.),61.,.9,.075)*1.2;
+  col+=vec3(.84,.9,1.)*st*(.3+.7*smoothstep(0.,.7,uv.y));
+  // тёплый свет гирлянды сверху и морозная дымка снизу
+  vec2 g=p-vec2(0.,1.08);
+  col+=vec3(1.,.76,.42)*.07*exp(-dot(g,g)*2.8)+vec3(.3,.46,1.)*.05*exp(-dot(g,g)*.9);
+  col+=vec3(.5,.64,.95)*.045*smoothstep(.34,0.,uv.y);
+  col*=1.-.28*smoothstep(.3,1.08,abs(p.x)/asp*2.);
+  // свет за указателем и тёплое сияние вокруг зуба-игрушки
+  vec2 pd=(f-uP.xy)/uR.y;float pl=exp(-dot(pd,pd)*7.)*uP.z;
+  col+=vec3(.25,.36,.7)*.07*pl;
   vec2 td=(f-uTo.xy)/max(uTo.z,1.);
-  float sh=exp(-(td.x*td.x*2.4+(td.y+.95)*(td.y+.95)*24.))*uTo.w;
-  lite*=1.-sh*.09*(1.-uTd);
-  // тёмная глубина: запись и подвал
-  float dk=max(zone(uD1,f.y),zone(uD2,f.y));
-  vec3 night=mix(vec3(.035,.047,.066),vec3(.072,.092,.128),uv.y);
-  vec3 deep=night*(.965+.05*dif)+vec3(.36,.5,.95)*(spec*(.06+.08*pl)+sheen*.02);
-  deep+=vec3(.3,.45,1.)*exp(-dot(td,td)*1.2)*.2*uTo.w*uTd;
-  col=mix(lite,deep,dk);
+  col+=vec3(1.,.84,.58)*exp(-dot(td,td)*.9)*.085*uTo.w+vec3(.4,.55,1.)*exp(-dot(td,td)*.35)*.05*uTo.w;
   col+=(h(f+fract(uT))-.5)/255.;
   o=vec4(col,1.);
 }`;
@@ -105,17 +112,15 @@ export class Bg {
     if (this.c.width !== W || this.c.height !== H) { this.c.width = W; this.c.height = H; }
     this.h = h;
   }
-  // s: время, прокрутка, цвета, тёмные зоны (в css-пикселях окна), указатель, зуб
+  // s: время, прокрутка, цвета неба (верх, низ), указатель, зуб (в css-пикселях окна)
   frame(s) {
     if (this.lost) return;
     const gl = this.gl, { p, u } = this.pr, k = this.k, H = this.h, fy = y => (H - y) * k;
     gl.viewport(0, 0, this.c.width, this.c.height); gl.useProgram(p); gl.bindVertexArray(this.vao);
     gl.uniform2f(u.uR, this.c.width, this.c.height); gl.uniform1f(u.uT, s.t); gl.uniform1f(u.uS, s.scroll / Math.max(1, H));
     gl.uniform3fv(u.uA, s.a); gl.uniform3fv(u.uB, s.b);
-    const z = (r, e) => r ? [fy(r.bottom), fy(r.top), e * k, 0] : [-1e5, -1e5, 1, 0];
-    gl.uniform4fv(u.uD1, z(s.dark1, 90)); gl.uniform4fv(u.uD2, z(s.dark2, 90));
     gl.uniform4f(u.uP, s.px * k, fy(s.py), s.pk, 0);
-    gl.uniform4f(u.uTo, s.tx * k, fy(s.ty), s.tr * k, s.to); gl.uniform1f(u.uTd, s.td);
+    gl.uniform4f(u.uTo, s.tx * k, fy(s.ty), s.tr * k, s.to);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 }
