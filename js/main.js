@@ -416,8 +416,56 @@ try { bg = new Bg($('#bgGl'), small ? .4 : .5); } catch (e) { bg = null; }
 try { if (still) throw 0; tooth = new Tooth(toothCv); tooth.load('img/tooth.webp', 'img/tooth-d.webp').catch(useImg); } catch (e) { tooth = null; toothCv.hidden = true; toothImg.hidden = false; }
 if (bg) root.classList.add('gl');
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
-const TOP = hex('#F7F9FB'), BOT = hex('#E6EBF1');
-const booking = $('#booking'), foot = $('.foot');
+const TOP = hex('#10264F'), BOT = hex('#050C1A');
+const booking = $('#booking'), foot = $('.foot'), orn = $('#orn');
+
+/* ---------- гирлянда: провод провисает между точками, огоньки мерцают волной от центра ---------- */
+const gar = $('#garland');
+function buildGarland() {
+  const w = gar.parentNode.clientWidth || innerWidth, n = w < 720 ? 2 : 3, sag = w < 720 ? 92 : 132, y0 = -8, step = w < 720 ? 34 : 44;
+  let d = '', bulbs = '';
+  for (let i = 0; i < n; i++) {
+    const x0 = w * i / n, x1 = w * (i + 1) / n, cx = (x0 + x1) / 2, cy = y0 + sag * 2;
+    d += 'M' + x0.toFixed(1) + ' ' + y0 + 'Q' + cx.toFixed(1) + ' ' + cy + ' ' + x1.toFixed(1) + ' ' + y0;
+    const m = Math.max(4, 2 * Math.round((x1 - x0) / step / 2));
+    for (let k = 1; k < m; k++) {
+      const t = k / m, u = 1 - t, x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y0;
+      if (y < 6) continue;
+      const dist = Math.abs(x - w / 2) / (w / 2);
+      bulbs += '<g class="b" style="--d:' + (-dist * 2.4).toFixed(2) + 's" transform="translate(' + x.toFixed(1) + ' ' + (y + 6).toFixed(1) + ')"><circle r="18" fill="url(#bulbG)"/><path d="M0-7V-3" stroke="rgba(226,184,101,.7)" stroke-width="1.4"/><circle r="4.4" fill="' + (k % 2 ? '#FFD887' : '#FFF6E2') + '"/><circle r="1.6" cx="-1.2" cy="-1.2" fill="#fff"/></g>';
+    }
+  }
+  gar.setAttribute('viewBox', '0 0 ' + w + ' 240');
+  gar.innerHTML = '<defs><radialGradient id="bulbG"><stop offset="0" stop-color="#FFD98A" stop-opacity=".9"/><stop offset=".35" stop-color="#FFC861" stop-opacity=".28"/><stop offset="1" stop-color="#FFC861" stop-opacity="0"/></radialGradient></defs><path class="wire" d="' + d + '"/>' + bulbs;
+}
+
+/* ---------- снег: мягкие хлопья, ближние крупнее и быстрее, при прокрутке плывут с глубиной ---------- */
+const snowCv = $('#snow'), sctx = snowCv.getContext('2d');
+const flakeImg = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.45, 'rgba(255,255,255,.7)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 32, 32); return c; })();
+let flakes = [], sW = 0, sH = 0, sDpr = 1;
+const mkFlake = (f, top) => {
+  const z = Math.random(), big = Math.random() < .06;
+  return Object.assign(f || {}, { x: Math.random() * sW, y: top ? -20 - Math.random() * 60 : Math.random() * sH, z, r: big ? 6 + Math.random() * 7 : 1 + z * z * 2.6, a: big ? .1 + Math.random() * .1 : .3 + z * .55, vy: (big ? 46 : 14) + z * 38, ph: Math.random() * 6.28, sw: 6 + Math.random() * 18, sf: .3 + Math.random() * .7 });
+};
+function snowSize() {
+  sDpr = Math.min(devicePixelRatio || 1, 1.5); sW = innerWidth; sH = innerHeight;
+  snowCv.width = Math.round(sW * sDpr); snowCv.height = Math.round(sH * sDpr);
+  const n = reduce ? 0 : Math.round(Math.min(small ? 70 : 150, sW * sH / 8000));
+  while (flakes.length < n) flakes.push(mkFlake(null, false)); flakes.length = n;
+}
+
+/* ---------- отсчёт до Нового года (время Каспийска) ---------- */
+const cdEnd = new Date('2027-01-01T00:00:00+03:00').getTime();
+const plural = (n, a, b, c) => { const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? a : d >= 2 && d <= 4 && (h < 10 || h >= 20) ? b : c; };
+const cdB = ['#cdD', '#cdH', '#cdM', '#cdS'].map(s => $(s)), cdW = [['день', 'дня', 'дней'], ['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
+let cdLast = -1;
+const cdTick = () => {
+  const ms = cdEnd - Date.now(), s = Math.floor(ms / 1000);
+  if (s === cdLast) return; cdLast = s;
+  if (ms <= 0) { $('#cdK').textContent = 'С Новым годом!'; $('#cdRow').hidden = true; return; }
+  [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => { cdB[i].textContent = String(v).padStart(2, '0'); cdB[i].nextElementSibling.textContent = plural(v, ...cdW[i]); });
+};
+cdTick();
 const anchors = [$('.a-hero'), $('.a-book')];
 const hcs = $$('.hc'), hcDep = hcs.map(el => +el.dataset.depth > 0 ? 1 : .55), hcPh = hcs.map((el, i) => (i % 2) * 1.7);
 
@@ -428,6 +476,8 @@ function layout() {
   bg?.resize(W, H);
   toothCss = Math.max(...anchors.map(a => a.offsetWidth)) || 300;
   if (tooth) tooth.resize(toothCss, devicePixelRatio || 1); else toothImg.style.width = toothCss + 'px';
+  orn.style.width = orn.style.height = toothCss + 'px';
+  buildGarland(); snowSize();
   segs.forEach(s => s.sync());
   docH = root.scrollHeight;
 }
@@ -453,7 +503,7 @@ const loop = now => {
   if (slow > 90 && tooth && tooth.q > .7) { tooth.q = .7; tooth.resize(toothCss, devicePixelRatio || 1); slow = 0; }
 
   // ----- чтение -----
-  const bR = booking.getBoundingClientRect(), fR = foot.getBoundingClientRect();
+  const fR = foot.getBoundingClientRect();
   let act = -1, ar = null;
   for (let i = 0; i < anchors.length; i++) { const r = anchors[i].getBoundingClientRect(); if (r.width && r.bottom > -r.height * .3 && r.top < H + r.height * .3) { act = i; ar = r; break; } }
   const lastR = act < 0 && tState.a >= 0 && tState.o > .01 ? anchors[tState.a].getBoundingClientRect() : null; // уходящий зуб едет вместе со своим местом
@@ -461,7 +511,19 @@ const loop = now => {
   // ----- запись -----
   top.classList.toggle('scrolled', y > 24);
   if (Math.abs(dy) > 2 && menu.hidden) top.classList.toggle('hide', dy > 0 && y > H * .8);
-  top.classList.toggle('on-dark', (bR.top < 60 && bR.bottom > 40) || fR.top < 60);
+  cdTick();
+
+  // снег
+  if (flakes.length) {
+    sctx.setTransform(sDpr, 0, 0, sDpr, 0, 0); sctx.clearRect(0, 0, sW, sH);
+    const sdy = clamp(dy, -240, 240);
+    for (const f of flakes) {
+      f.y += f.vy * dt - sdy * (.1 + f.z * .45);
+      if (f.y > sH + 30) mkFlake(f, true); else if (f.y < -90) f.y = sH + 20;
+      const x = f.x + Math.sin(t * f.sf + f.ph) * f.sw;
+      sctx.globalAlpha = f.a; sctx.drawImage(flakeImg, x - f.r * 2, f.y - f.r * 2, f.r * 4, f.r * 4);
+    }
+  }
 
   // указатель
   ptr.k = mix(ptr.k, ptr.on, 1 - Math.exp(-dt * 3));
@@ -512,32 +574,39 @@ const loop = now => {
     if (lastR) { tState.x = lastR.left + lastR.width / 2; tState.y = lastR.top + lastR.height / 2; }
   }
   tState.spin *= Math.exp(-dt * 1.5); toothJoy *= Math.exp(-dt * 1.1);
-  tState.dark = mix(tState.dark, tState.a === 1 ? 1 : 0, 1 - Math.exp(-dt * 3));
+  tState.dark = mix(tState.dark, tState.a === 1 ? 1 : .7, 1 - Math.exp(-dt * 3));
   const bob = reduce ? 0 : Math.sin(t * .9) * .035 + Math.sin(t * 2.2) * .008;
+  const roll = reduce ? 0 : Math.sin(t * .31) * .05;
   if (tState.o > .01 && (tooth ? tooth.ready : true)) {
     el.style.opacity = Math.min(1, tState.o).toFixed(3);
     const sz = toothCss * tState.s;
     el.style.transform = 'translate3d(' + (tState.x - sz / 2).toFixed(1) + 'px,' + (tState.y - sz / 2).toFixed(1) + 'px,0) scale(' + tState.s.toFixed(4) + ')';
+    // на первом экране зуб висит на нитке с золотым колпачком
+    const ornO = tState.a === 0 ? Math.min(1, tState.o) : 0;
+    orn.style.opacity = ornO.toFixed(3);
+    if (ornO > .01) {
+      const by = tooth ? bob * sz / 2 : bob * 80;
+      orn.style.transform = 'translate3d(' + (tState.x - toothCss / 2).toFixed(1) + 'px,' + (tState.y - toothCss / 2 - by).toFixed(1) + 'px,0) scale(' + tState.s.toFixed(4) + ') rotate(' + (-roll).toFixed(4) + 'rad)';
+    }
     if (tooth) {
       const sp = reduce ? 0 : 1, pk = fine ? ptr.k : 0, scr = tState.a === 0 ? clamp(y / H, 0, 1.2) * 1.1 : 0;
       tooth.frame({
         yaw: sp * (Math.sin(t * .45) * .34 + ptr.nx * .3 * pk + tState.spin + scr + Math.sin(toothJoy * 14) * toothJoy * .6 + clamp(vel / 4000, -.25, .25)),
-        pitch: sp * (Math.cos(t * .37) * .07 - ptr.ny * .16 * pk), roll: sp * Math.sin(t * .31) * .05,
+        pitch: sp * (Math.cos(t * .37) * .07 - ptr.ny * .16 * pk), roll,
         bob, scale: .9 + .1 * Math.min(1, tState.o) + toothJoy * .08,
         lx: mix(Math.sin(t * .4) * .7, ptr.nx, pk), ly: mix(.3 + Math.cos(t * .33) * .3, ptr.ny, pk),
         dark: tState.dark, fade: 1
       });
     } else if (!reduce) toothImg.style.translate = '0 ' + (bob * -80).toFixed(1) + 'px';
-  } else el.style.opacity = '0';
+  } else { el.style.opacity = '0'; orn.style.opacity = '0'; }
 
   // фон
   if (bg && (!small || frameN % 2 === 0)) {
     const sz = toothCss * tState.s;
     bg.frame({
       t: reduce ? 20 : t, scroll: y, a: TOP, b: BOT,
-      dark1: bR.bottom > -300 && bR.top < H + 300 ? bR : null, dark2: fR.top < H + 300 ? { top: fR.top, bottom: fR.bottom + 600 } : null,
       px: ptr.x, py: ptr.y, pk: fine ? ptr.k : 0,
-      tx: tState.x, ty: tState.y, tr: sz * .5, to: clamp(tState.o) * (tState.a >= 0 ? 1 : 0), td: tState.dark
+      tx: tState.x, ty: tState.y, tr: sz * .5, to: clamp(tState.o) * (tState.a >= 0 ? 1 : 0)
     });
   }
 };
