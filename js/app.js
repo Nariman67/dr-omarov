@@ -28,7 +28,7 @@
   let started = false;
   const start = () => {
     if (started) return; started = true;
-    requestAnimationFrame(() => document.body.classList.add('ready'));
+    setTimeout(() => document.body.classList.add('ready'), 40);
     if (!reduce) setTimeout(() => $$('.chip').forEach((c, i) => { c.style.animationDelay = (i * -2.3) + 's'; c.classList.add('float'); }), 2600);
   };
   if (heroImg.complete) start(); else { heroImg.addEventListener('load', start); heroImg.addEventListener('error', start); }
